@@ -3,40 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GymRate: comparte rutinas, participa en retos y motiva a la comunidad fitness.">
-  <title>GymRate</title>
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="GymRate: comunidad fitness, rutinas, progreso y entrenador IA.">
+  <title>GymRate - Comunidad Fitness</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>🏋️ GymRate</h1>
-    <nav aria-label="Navegación principal">
-      <a href="#inicio">Inicio</a>
-      <a href="#retos">Retos</a>
-      <a href="#ejercicios">Ejercicios</a>
-      <a href="#perfil">Perfil</a>
+  <header class="topbar">
+    <button class="brand" type="button" data-view="inicio" aria-label="Ir al inicio">
+      <span class="brand-mark">G</span>
+      <span>GymRate</span>
+    </button>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-btn active" data-view="inicio">Inicio</button>
+      <button type="button" class="nav-btn" data-view="rutinas">Rutinas</button>
+      <button type="button" class="nav-btn" data-view="ejercicios">Ejercicios</button>
+      <button type="button" class="nav-btn" data-view="retos">Retos</button>
+      <button type="button" class="nav-btn" data-view="progreso">Progreso</button>
+      <button type="button" class="nav-btn" data-view="perfil">Perfil</button>
     </nav>
   </header>
 
-  <main id="inicio">
-    <section class="create-post" aria-labelledby="create-post-title">
-      <h2 id="create-post-title">Crear publicación</h2>
-      <form id="postForm">
-        <input type="text" id="title" name="title" placeholder="Título" maxlength="100" required>
-        <textarea id="content" name="content" placeholder="Comparte tu rutina" maxlength="1000" required></textarea>
-        <input type="file" id="imageUpload" name="image" accept="image/*">
-        <button type="submit">Publicar</button>
-      </form>
-    </section>
+  <main class="app-shell">
+    <aside class="left-sidebar">
+      <div class="profile-mini" data-view="perfil">
+        <div class="avatar" id="miniAvatar">TU</div>
+        <div>
+          <strong id="miniName">Atleta GymRate</strong>
+          <small id="miniHandle">@atleta</small>
+        </div>
+      </div>
+      <div class="sidebar-stats">
+        <div><strong id="sidebarPosts">0</strong><span>Publicaciones</span></div>
+        <div><strong id="sidebarFollowers">248</strong><span>Seguidores</span></div>
+      </div>
+      <button class="premium-card" type="button" id="premiumButton">
+        <span>GYMRATE PRO</span>
+        <strong>Sin anuncios y planes IA</strong>
+      </button>
+    </aside>
 
-    <section id="feed" aria-label="Publicaciones" aria-live="polite"></section>
+    <section class="content-column" id="mainContent" aria-live="polite"></section>
 
-    <aside class="challenge" id="retos" aria-labelledby="challenge-title">
-      <h2 id="challenge-title">🏆 Reto semanal</h2>
-      <p>Entrena 4 veces esta semana</p>
-      <progress value="0" max="4" id="challengeBar">0 de 4 entrenamientos</progress>
+    <aside class="right-sidebar">
+      <section class="side-card">
+        <h3>Entrenadores IA</h3>
+        <button class="agent" type="button" data-agent="entrenador">
+          <span class="agent-icon">💪</span>
+          <span><strong>Entrenador IA</strong><small>Rutina y técnica</small></span>
+        </button>
+        <button class="agent" type="button" data-agent="nutricion">
+          <span class="agent-icon">🥗</span>
+          <span><strong>Nutricionista IA</strong><small>Alimentación y hábitos</small></span>
+        </button>
+      </section>
+      <section class="ad-card" id="adSlot" aria-label="Espacio publicitario">
+        <small>ANUNCIO</small>
+        <strong>Tu marca aquí</strong>
+        <span>Espacio preparado para patrocinadores</span>
+      </section>
+      <section class="side-card">
+        <h3>Atletas destacados</h3>
+        <div id="suggestedUsers"></div>
+      </section>
     </aside>
   </main>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <button type="button" class="mobile-nav-btn active" data-view="inicio">⌂<span>Inicio</span></button>
+    <button type="button" class="mobile-nav-btn" data-view="rutinas">▣<span>Rutinas</span></button>
+    <button type="button" class="mobile-nav-btn" data-view="retos">♜<span>Retos</span></button>
+    <button type="button" class="mobile-nav-btn" data-view="perfil">●<span>Perfil</span></button>
+  </nav>
+
+  <dialog id="aiDialog" class="ai-dialog">
+    <form method="dialog" class="ai-header">
+      <div>
+        <strong id="aiTitle">Entrenador IA</strong>
+        <small>Asistente disponible</small>
+      </div>
+      <button type="submit" aria-label="Cerrar">×</button>
+    </form>
+    <div id="aiMessages" class="ai-messages" aria-live="polite"></div>
+    <form id="aiForm" class="ai-form">
+      <input id="aiInput" type="text" placeholder="Pregunta a tu entrenador..." autocomplete="off">
+      <button type="submit">Enviar</button>
+    </form>
+  </dialog>
+
+  <dialog id="premiumDialog" class="premium-dialog">
+    <form method="dialog">
+      <button class="dialog-close" type="submit" aria-label="Cerrar">×</button>
+      <span class="pro-badge">GYMRATE PRO</span>
+      <h2>Supera tus límites</h2>
+      <ul>
+        <li>Rutinas personalizadas ilimitadas</li>
+        <li>Entrenadores IA avanzados</li>
+        <li>Análisis detallado de progreso</li>
+        <li>Sin publicidad</li>
+      </ul>
+      <button class="primary-button" id="activatePremium" type="button">Activar demo Pro</button>
+      <small>Demo local. Conecta un proveedor de pagos antes de cobrar.</small>
+    </form>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
