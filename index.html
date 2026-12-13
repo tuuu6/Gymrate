@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GymRate: comparte rutinas, participa en retos y motiva a la comunidad fitness.">
+  <title>GymRate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>🏋️ GymRate</h1>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#retos">Retos</a>
+      <a href="#ejercicios">Ejercicios</a>
+      <a href="#perfil">Perfil</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="create-post" aria-labelledby="create-post-title">
+      <h2 id="create-post-title">Crear publicación</h2>
+      <form id="postForm">
+        <input type="text" id="title" name="title" placeholder="Título" maxlength="100" required>
+        <textarea id="content" name="content" placeholder="Comparte tu rutina" maxlength="1000" required></textarea>
+        <input type="file" id="imageUpload" name="image" accept="image/*">
+        <button type="submit">Publicar</button>
+      </form>
+    </section>
+
+    <section id="feed" aria-label="Publicaciones" aria-live="polite"></section>
+
+    <aside class="challenge" id="retos" aria-labelledby="challenge-title">
+      <h2 id="challenge-title">🏆 Reto semanal</h2>
+      <p>Entrena 4 veces esta semana</p>
+      <progress value="0" max="4" id="challengeBar">0 de 4 entrenamientos</progress>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
